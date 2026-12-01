@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Analytics | Omar Shazly</title>
+<meta name="description" content="Client Analytics: an end-to-end Power BI project for a fictional online broker, from PostgreSQL and file sources to a secured app in the Power BI service. All data is synthetic.">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" href="/assets/fonts/bitter.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="/">Omar Shazly</a>
+    <nav class="site-nav" aria-label="Site">
+      <ul>
+        <li><a href="/case/">Case brief</a></li>
+        <li><a href="/client-analytics/" aria-current="page">Client Analytics</a></li>
+        <li><a href="/finance-pack/">Finance Pack</a></li>
+        <li><a href="/coverage/">Skills coverage</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="notice" role="note">
+  <div class="wrap"><p><strong>Fictional company, synthetic data.</strong> Halvane Markets Ltd, its people and its figures are made up. Every dataset on this site was generated for this portfolio.</p></div>
+</div>
+
+<main id="main">
+  <div class="wrap">
+    <div class="text">
+      <h1>Client Analytics <span class="status progress">In progress</span></h1>
+      <p class="lede">One semantic model and a multi-page report that follow Halvane's clients from registration to deposits, trading and retention, then publish them to the Power BI service with each account manager limited to their own clients.</p>
+      <p>This page grows as each part is built. The <a href="/case/">case brief</a> sets out the business and the questions.</p>
+
+      <ol class="parts">
+        <li id="prepare">
+          <h2>Data preparation <span class="status progress">In progress</span></h2>
+          <p>Connecting Power BI to the PostgreSQL trading database, the payment-provider CSV folder, the Excel workbook and the JSON feed; profiling and cleaning the planted defects; and shaping the result into fact and dimension tables in Power Query.</p>
+        </li>
+        <li id="model">
+          <h2>Semantic model and DAX <span class="status planned">Planned</span></h2>
+          <p>A star schema with one date table and role-playing dates, measures for deposits, conversion, revenue, active traders and retention, semi-additive client balances, time intelligence through a calculation group, and performance tuning.</p>
+        </li>
+        <li id="report">
+          <h2>Report <span class="status planned">Planned</span></h2>
+          <p>Executive overview, onboarding funnel, payments, trading and revenue, retention and cohorts, and a client detail page reached by drillthrough, with a mobile layout and accessibility checks.</p>
+        </li>
+        <li id="service">
+          <h2>In the Power BI service <span class="status planned">Planned</span></h2>
+          <p>A workspace with roles, scheduled refresh through a gateway, dynamic row-level security, sensitivity labels, an app with audiences, a dashboard with alerts, and endorsement.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Halvane Markets Ltd is a fictional company. All names, people and figures are made up, and all data is synthetic.</p>
+    <p>Built and maintained by Omar Shazly, 2026.</p>
+  </div>
+</footer>
+</body>
+</html>

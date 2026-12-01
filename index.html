@@ -3,22 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Omar Shazly | Power BI Portfolio</title>
-<meta name="description" content="Power BI portfolio of Omar Shazly, being built. Data management case study at /dm-case/.">
-<style>
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 17px; line-height: 1.6; color: #1d2433; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 48px 20px; }
-  h1 { font-size: 32px; line-height: 1.25; margin: 0 0 8px; }
-  p { margin: 12px 0; }
-  a { color: #1f5f8b; }
-  .muted { color: #5b6475; }
-</style>
+<title>Omar Shazly | Power BI portfolio</title>
+<meta name="description" content="Power BI portfolio by Omar Shazly: two projects for a fictional online broker in Limassol, from raw PostgreSQL, CSV, Excel and JSON data to secured reports in the Power BI service. All data is synthetic.">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" href="/assets/fonts/bitter.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin>
 </head>
 <body>
-<main class="wrap">
-  <h1>Omar Shazly</h1>
-  <p class="lede">Power BI portfolio. The first project is being built and will appear here.</p>
-  <p>Other work: <a href="dm-case/">Data management case study</a>, an end-to-end programme for a fictional online trading firm.</p>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="/">Omar Shazly</a>
+    <nav class="site-nav" aria-label="Site">
+      <ul>
+        <li><a href="/case/">Case brief</a></li>
+        <li><a href="/client-analytics/">Client Analytics</a></li>
+        <li><a href="/finance-pack/">Finance Pack</a></li>
+        <li><a href="/coverage/">Skills coverage</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="notice" role="note">
+  <div class="wrap"><p><strong>Fictional company, synthetic data.</strong> Halvane Markets Ltd, its people and its figures are made up. Every dataset on this site was generated for this portfolio.</p></div>
+</div>
+
+<main id="main">
+  <div class="wrap">
+    <h1>Power BI from raw data to secured reports</h1>
+    <p class="lede">Two Power BI projects for Halvane Markets Ltd, a fictional online broker in Limassol. Each starts from messy source data and ends in the Power BI service, where every person sees the reports and rows meant for them.</p>
+    <p><a href="/case/">Read the case brief</a> for the business, its data and the questions the reports answer.</p>
+  </div>
+
+  <section class="pipeline-band" aria-labelledby="pipeline-title">
+    <div class="wrap">
+      <h2 id="pipeline-title">How the work flows</h2>
+      <p class="intro">The same path a Power BI analyst follows at work, and the four skill areas of Microsoft's Power BI Data Analyst exam (PL-300).</p>
+      <ol class="pipeline">
+        <li>
+          <div class="stage-head"><a href="/case/#data">Sources</a></div>
+          <ul>
+            <li>PostgreSQL trading database</li>
+            <li>Payment-provider CSV exports</li>
+            <li>Excel budget and marketing spend</li>
+            <li>JSON identity-check events</li>
+          </ul>
+        </li>
+        <li>
+          <div class="stage-head"><a href="/client-analytics/#prepare">Prepare</a></div>
+          <ul>
+            <li>Profiling in Power Query</li>
+            <li>Cleaning planted defects</li>
+            <li>Unpivot, merge, append</li>
+            <li>Fact and dimension tables</li>
+          </ul>
+        </li>
+        <li>
+          <div class="stage-head"><a href="/client-analytics/#model">Model</a></div>
+          <ul>
+            <li>Star schema and date table</li>
+            <li>DAX measures</li>
+            <li>Time intelligence</li>
+            <li>Performance tuning</li>
+          </ul>
+        </li>
+        <li>
+          <div class="stage-head"><a href="/client-analytics/#report">Visualize</a></div>
+          <ul>
+            <li>Multi-page report</li>
+            <li>Drillthrough and tooltips</li>
+            <li>AI visuals and forecasting</li>
+            <li>Mobile and accessible</li>
+          </ul>
+        </li>
+        <li>
+          <div class="stage-head"><a href="/client-analytics/#service">Manage and secure</a></div>
+          <ul>
+            <li>Workspace and app</li>
+            <li>Gateway and scheduled refresh</li>
+            <li>Row-level security</li>
+            <li>Sensitivity labels</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <h2>Projects</h2>
+    <ul class="projects">
+      <li>
+        <h3><a href="/client-analytics/">Client Analytics</a> <span class="status progress">In progress</span></h3>
+        <p>The main project. One semantic model and a multi-page report that follow Halvane's clients from registration and identity check to deposits, trading and retention, published and secured in the Power BI service.</p>
+      </li>
+      <li>
+        <h3><a href="/finance-pack/">Finance Pack</a> <span class="status planned">Planned</span></h3>
+        <p>Budget against actual and client money balances, built on the published Client Analytics semantic model, plus a printable monthly client statement.</p>
+      </li>
+    </ul>
+
+    <h2>Skills coverage</h2>
+    <div class="text">
+      <p>A map of every skill in Microsoft's PL-300 skills outline and the place in this portfolio that shows it. <a href="/coverage/">See the coverage map</a>, filled in as the projects are built.</p>
+    </div>
+
+    <h2>Other work</h2>
+    <div class="text">
+      <p><a href="/dm-case/">Data management case study</a>: an end-to-end data management programme for a fictional online trading firm.</p>
+    </div>
+  </div>
 </main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Halvane Markets Ltd is a fictional company. All names, people and figures are made up, and all data is synthetic.</p>
+    <p>Built and maintained by Omar Shazly, 2026.</p>
+  </div>
+</footer>
 </body>
 </html>
