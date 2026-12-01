@@ -2,7 +2,7 @@
 
 Source of https://omar-shazly.github.io
 
-Two Power BI projects for Halvane Markets Ltd, a fictional online broker in Limassol. The company, its people and its figures are made up, and all data is synthetic.
+Two Power BI projects for Aspelia Markets Ltd, a fictional online broker in Limassol. The company, its people and its figures are made up, and all data is synthetic.
 
 Plain static HTML served by GitHub Pages, with no build step (`.nojekyll`).
 
