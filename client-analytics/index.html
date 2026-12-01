@@ -41,6 +41,38 @@
         <li id="prepare">
           <h2>Data preparation <span class="status progress">In progress</span></h2>
           <p>Connecting Power BI to the PostgreSQL trading database, the payment-provider CSV folder, the Excel workbook and the JSON feed; profiling and cleaning the planted defects; and shaping the result into fact and dimension tables in Power Query.</p>
+
+          <h3 id="connect">Connecting to the trading database</h3>
+          <p>The trading platform's data sits in a PostgreSQL database, <code>omodos</code>: nine tables, from 3 desks to 141,013 daily account balances. It's built from CSV files by a <a href="https://github.com/omar-shazly/omar-shazly.github.io/blob/main/data/postgres/load_omodos.sql">load script</a>. Power BI reaches it through its PostgreSQL database connector.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Decision</th><th scope="col">Choice</th><th scope="col">Why</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Storage mode</th><td>Import, for all nine tables</td><td>Microsoft's guidance is to import unless the data changes too often for scheduled refresh, is too large to import, or must stay at the source. About 220,000 rows that change once a day fit Import easily, and Import keeps every Power Query and DAX feature available for the cleaning and time intelligence ahead. Direct Lake would need the data in Fabric's OneLake.</td></tr>
+                <tr><th scope="row">Login</th><td>A read-only database role, <code>pbi_reader</code></td><td>Least privilege: the credentials Power BI stores can read the reporting schema and nothing else. The load script creates the role without a password, so none sits in the repository.</td></tr>
+                <tr><th scope="row">Server and database</th><td>Two text parameters, <code>ServerName</code> and <code>DatabaseName</code></td><td>Every query takes its source from the parameters, so moving the model to another server is a change in one place, in Desktop or later in the semantic model's settings in the Power BI service.</td></tr>
+                <tr><th scope="row">Privacy level</th><td>Organizational</td><td>Internal company data. Power Query may combine it with the other organizational sources (the payment exports and the workbook come next), but never send it to a public one.</td></tr>
+                <tr><th scope="row">Encryption</th><td>Off, local only</td><td>The database runs on the same laptop and has no SSL certificate. A shared server would need an encrypted connection.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Each table's query starts the same way. The first step returns a navigation table of everything the login can see; the second picks one table by schema and name:</p>
+<pre><code>let
+    Source = PostgreSQL.Database(ServerName, DatabaseName),
+    #"Navigation 1" = Source{[Schema = "platform", Item = "trades"]}[Data]
+in
+    #"Navigation 1"</code></pre>
+          <figure>
+            <img src="/assets/img/client-analytics/parameters-and-source.png" width="1600" height="946" alt="Power Query Editor. The Queries pane lists two parameters, ServerName set to localhost and DatabaseName set to omodos, above nine queries named after the platform tables. The formula bar shows PostgreSQL.Database(ServerName, DatabaseName), and the grid shows the navigation table: one row for each of the nine tables in the platform schema." loading="lazy">
+            <figcaption>The two parameters at the top of the Queries pane, and the Source step that uses them. The grid is the navigation table: one row per table in the <code>platform</code> schema.</figcaption>
+          </figure>
+          <figure class="narrow">
+            <img src="/assets/img/client-analytics/data-source-permissions.png" width="598" height="783" alt="The Edit Permissions dialog for the data source localhost;omodos. Credentials type is Database, Encrypt connections is unticked, and Privacy Level is set to Organizational." loading="lazy">
+            <figcaption>Data source settings for <code>localhost;omodos</code>: database credentials, an unencrypted local connection and the Organizational privacy level. Credentials stay on the computer and never go into the project file.</figcaption>
+          </figure>
+          <p class="source-links">Source: <a href="https://github.com/omar-shazly/omar-shazly.github.io/tree/main/pbip">Power BI project (.pbip)</a> · <a href="https://github.com/omar-shazly/omar-shazly.github.io/tree/main/data">synthetic data and load script</a></p>
         </li>
         <li id="model">
           <h2>Semantic model and DAX <span class="status planned">Planned</span></h2>

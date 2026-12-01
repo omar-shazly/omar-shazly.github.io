@@ -1,0 +1,20 @@
+/// PostgreSQL server
+expression ServerName =
+		let
+		    Source = "localhost" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+		in
+		    Source
+	lineageTag: 5cf43839-d4c0-4a8a-b491-935b273f6463
+
+	annotation PBI_ResultType = Text
+
+/// PostgreSQL database
+expression DatabaseName =
+		let
+		    Source = "omodos" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+		in
+		    Source
+	lineageTag: 2aded680-8941-4c27-ae99-15c21c1f0d14
+
+	annotation PBI_ResultType = Text
+
