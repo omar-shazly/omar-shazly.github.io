@@ -111,41 +111,6 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
 .rules li { margin: 4px 0; }
 code { font-size: 0.9em; background: var(--soft); padding: 1px 4px; border-radius: 3px; }
 
-/* Omodos additions, in the same style */
-.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: #fff; padding: 6px 10px; z-index: 10; }
-.skip:focus { top: 12px; color: #fff; }
-
-.pipeline {
-  list-style: none; padding: 0; margin: 16px 0 0;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
-  counter-reset: stage;
-}
-.pipeline > li { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); counter-increment: stage; }
-.pipeline .stage-head {
-  display: flex; align-items: center; gap: 8px;
-  padding: 8px 10px; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 6px 6px 0 0;
-  font-weight: 600; font-size: 15px; line-height: 1.3;
-}
-.pipeline .stage-head::before {
-  content: counter(stage); flex: 0 0 24px; height: 24px; border-radius: 50%;
-  background: var(--accent-soft); color: var(--accent);
-  display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
-}
-.pipeline ul { list-style: none; margin: 0; padding: 6px 10px 8px; font-size: 14px; line-height: 1.35; color: var(--muted); }
-.pipeline ul li { padding: 4px 0; }
-.pipeline ul li + li { border-top: 1px solid var(--line); }
-@media (max-width: 760px) {
-  .pipeline { grid-template-columns: 1fr; }
-}
-
-pre {
-  background: var(--soft); border: 1px solid var(--line); border-radius: 6px;
-  padding: 12px 14px; margin: 16px 0; overflow-x: auto; font-size: 14px; line-height: 1.5;
-}
-pre code { background: none; padding: 0; font-size: inherit; }
-figure.narrow img { width: auto; max-width: min(100%, 420px); }
-.source-links { font-size: 15px; }
-header.site nav { display: flex; flex-wrap: wrap; gap: 0 16px; }
-header.site nav a, header.site nav a:first-child { margin-left: 0; white-space: nowrap; }
-@media (min-width: 761px) { .pipeline .stage-head { min-height: 58px; } }
-@media (max-width: 520px) { header.site nav { gap: 0 12px; } }
+/* Portfolio index */
+.parts.index li { align-items: center; }
+.parts.index .title a { font-weight: 600; }

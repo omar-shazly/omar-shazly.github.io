@@ -1,20 +1,10 @@
-# Power BI portfolio
+# Portfolio
 
-Source of https://omar-shazly.github.io/omodos/
+Source of https://omar-shazly.github.io/
 
-Two Power BI projects for Omodos Markets Ltd, a fictional online broker in Limassol. The company, its people and its figures are made up, and all data is synthetic.
+The portfolio index. Each project lives in its own repository and is served under its own path:
 
-Plain static HTML served by GitHub Pages, with no build step (`.nojekyll`).
+- Data management: repository `aspelia`, at https://omar-shazly.github.io/aspelia/
+- Power BI: repository `omodos`, at https://omar-shazly.github.io/omodos/
 
-| Path | What it holds |
-|---|---|
-| `index.html` | Redirects the site root to `/omodos/` |
-| `404.html` | Not-found page for the whole site; sends links to pages that moved under `/omodos/` to their new address |
-| `omodos/index.html` | Overview: the projects, how the work flows and the coverage link |
-| `omodos/case/` | Case brief: the business, its data sources and the questions the reports answer |
-| `omodos/client-analytics/` | Client Analytics project page |
-| `omodos/finance-pack/` | Finance Pack project page |
-| `omodos/coverage/` | Where the portfolio shows each skill in the PL-300 skills outline |
-| `omodos/data/` | Synthetic data and load scripts |
-| `omodos/pbip/` | Power BI project source (.pbip folders) and .pbix copies |
-| `omodos/assets/` | Stylesheet and images |
+`404.html` is the not-found page for the whole site; it forwards links to Power BI pages from before 4 Dec 2026 to their address under `/omodos/`.
