@@ -4,43 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Omar Shazly</title>
-<link rel="stylesheet" href="/assets/site.css">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/omodos/assets/style.css">
+<script>
+  // Pages that moved under /omodos/ on 4 Dec 2026: send old links to their new address.
+  (function () {
+    var moved = ["/case", "/client-analytics", "/finance-pack", "/coverage", "/data", "/pbip", "/assets/img"];
+    var p = location.pathname;
+    for (var i = 0; i < moved.length; i++) {
+      if (p === moved[i] || p.indexOf(moved[i] + "/") === 0) {
+        location.replace("/omodos" + p + location.search + location.hash);
+        return;
+      }
+    }
+  })();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/">Omar Shazly</a>
+</div></header>
 
-<header class="site-head">
-  <div class="wrap">
-    <a class="site-name" href="/">Omar Shazly</a>
-    <nav class="site-nav" aria-label="Site">
-      <ul>
-        <li><a href="/case/">Case brief</a></li>
-        <li><a href="/client-analytics/">Client Analytics</a></li>
-        <li><a href="/finance-pack/">Finance Pack</a></li>
-        <li><a href="/coverage/">Skills coverage</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+<main id="main"><div class="wrap">
+  <h1>Page not found</h1>
+  <p class="lede">There's no page at this address. It may have moved while the portfolio is being built.</p>
+  <p><a href="/omodos/">Go to the Power BI portfolio</a>.</p>
+</div></main>
 
-<div class="notice" role="note">
-  <div class="wrap"><p><strong>Fictional company, synthetic data.</strong> Omodos Markets Ltd, its people and its figures are made up. Every dataset on this site was generated for this portfolio.</p></div>
-</div>
-
-<main id="main">
-  <div class="wrap">
-    <div class="text">
-      <h1>Page not found</h1>
-      <p>There's no page at this address. It may have moved while the portfolio is being built.</p>
-      <p><a href="/">Go to the home page</a> or <a href="/case/">read the case brief</a>.</p>
-    </div>
-  </div>
-</main>
-
-<footer class="site-foot">
-  <div class="wrap">
-    <p>Omodos Markets Ltd is a fictional company. All names, people and figures are made up, and all data is synthetic.</p>
-  </div>
-</footer>
+<footer class="site"><div class="wrap">
+  <p>Built and maintained by Omar Shazly, 2026.</p>
+</div></footer>
 </body>
 </html>

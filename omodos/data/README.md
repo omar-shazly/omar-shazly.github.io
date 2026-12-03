@@ -44,4 +44,4 @@ The script can be run again: it drops and rebuilds the `platform` schema. It als
 
 ## Planted defects
 
-Real exports are messy, so these are too, on purpose: missing and inconsistent country values, duplicate client rows, text in a numeric column, dates in two formats, trailing spaces, an account with no client, and a few impossible amounts. The [Client Analytics page](https://omar-shazly.github.io/client-analytics/) shows how each one is found and fixed in Power Query.
+Real exports are messy, so these are too, on purpose: missing and inconsistent country values, duplicate client rows, text in a numeric column, dates in two formats, trailing spaces, an account with no client, and a few impossible amounts. The [Client Analytics page](https://omar-shazly.github.io/omodos/client-analytics/) shows how each one is found and fixed in Power Query.
