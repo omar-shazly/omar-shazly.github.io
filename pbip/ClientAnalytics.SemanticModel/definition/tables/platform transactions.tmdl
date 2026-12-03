@@ -91,9 +91,10 @@ table 'platform transactions'
 		source =
 				let
 				  Source = PostgreSQL.Database(ServerName, DatabaseName),
-				  #"Navigation 1" = Source{[Schema = "platform", Item = "transactions"]}[Data]
+				  #"Navigation 1" = Source{[Schema = "platform", Item = "transactions"]}[Data],
+				  #"Kept valid amounts" = Table.SelectRows(#"Navigation 1", each [amount] > 0 and [amount] < 1000000)
 				in
-				  #"Navigation 1"
+				  #"Kept valid amounts"
 
 	annotation PBI_ResultType = Table
 

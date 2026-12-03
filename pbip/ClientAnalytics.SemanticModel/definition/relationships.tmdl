@@ -22,7 +22,7 @@ relationship AutoDetected_f6dbbca4-d17d-44bf-add3-9a9bce28295b
 	fromColumn: 'platform trades'.instrument_id
 	toColumn: 'platform instruments'.instrument_id
 
-relationship AutoDetected_45611894-7cd9-42b5-9474-c0db8ff6ac8b
-	fromColumn: 'platform clients'.country
+relationship AutoDetected_6ce6220a-11c9-404c-aca0-78945540bac5
+	fromColumn: 'platform clients'.country_code
 	toColumn: 'platform countries'.country_code
 

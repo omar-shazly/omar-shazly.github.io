@@ -45,14 +45,6 @@ table 'platform clients'
 
 		annotation UnderlyingDateTimeDataType = Date
 
-	column country
-		dataType: string
-		lineageTag: fd7a6398-9e36-4f18-a5c9-280af6ecad87
-		summarizeBy: none
-		sourceColumn: country
-
-		annotation SummarizationSetBy = Automatic
-
 	column acquisition_channel
 		dataType: string
 		lineageTag: 27080bc3-21a7-4712-bf01-9105afb5133d
@@ -70,14 +62,28 @@ table 'platform clients'
 
 		annotation SummarizationSetBy = Automatic
 
+	column country_code
+		dataType: string
+		lineageTag: f02d7426-b217-430a-8890-98f685e31351
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'platform clients' = m
 		mode: import
 		source =
 				let
 				  Source = PostgreSQL.Database(ServerName, DatabaseName),
-				  #"Navigation 1" = Source{[Schema = "platform", Item = "clients"]}[Data]
+				  #"Navigation 1" = Source{[Schema = "platform", Item = "clients"]}[Data],
+				  #"Trimmed text" = Table.TransformColumns(#"Navigation 1", {{"first_name", each Text.Trim(_), type nullable text}, {"last_name", each Text.Trim(_), type nullable text}, {"email", each Text.Trim(_), type nullable text}, {"country", each Text.Trim(_), type nullable text}, {"acquisition_channel", each Text.Trim(_), type nullable text}}),
+				  #"Removed duplicates" = Table.Distinct(#"Trimmed text", {"client_id", "first_name", "last_name", "email", "date_of_birth", "country", "acquisition_channel", "registered_at"}),
+				  #"Uppercased text" = Table.TransformColumns(#"Removed duplicates", {{"country", each Text.Upper(_), type nullable text}}),
+				  #"Merged queries" = Table.NestedJoin(#"Uppercased text", {"country"}, country_spellings, {"spelling"}, "country_spellings", JoinKind.LeftOuter),
+				  #"Expanded country_spellings" = Table.ExpandTableColumn(#"Merged queries", "country_spellings", {"country_code"}, {"country_code"}),
+				  #"Removed columns" = Table.RemoveColumns(#"Expanded country_spellings", {"country"})
 				in
-				  #"Navigation 1"
+				  #"Removed columns"
 
 	annotation PBI_ResultType = Table
 
