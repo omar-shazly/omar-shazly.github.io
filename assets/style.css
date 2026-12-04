@@ -111,6 +111,15 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
 .rules li { margin: 4px 0; }
 code { font-size: 0.9em; background: var(--soft); padding: 1px 4px; border-radius: 3px; }
 
-/* Portfolio index */
-.parts.index li { align-items: center; }
-.parts.index .title a { font-weight: 600; }
+/* Portfolio index: each item is one link, three lines */
+.parts.index li { display: block; padding: 0; }
+.parts.index a.item {
+  display: flex; gap: 14px; align-items: center; padding: 14px 8px; margin: 0 -8px;
+  color: var(--ink); text-decoration: none; border-radius: 6px;
+}
+.parts.index a.item:hover { background: var(--soft); }
+.parts.index a.item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.parts.index .body { display: flex; flex-direction: column; }
+.parts.index .field { font-weight: 600; }
+.parts.index .company strong { font-weight: 600; }
+.parts.index .framework { margin: 0; font-size: inherit; color: var(--ink); }
